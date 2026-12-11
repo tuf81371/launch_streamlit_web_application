@@ -1,0 +1,9 @@
+%%writefile as app.py
+import streamlit as st
+import pandas as pd
+
+excel_file = st.file_uploader("Upload", type=["xlsx"])
+df = pd.read_excel(excel_file)
+st.dataframe(df)
+
+!streamlit run app.py
