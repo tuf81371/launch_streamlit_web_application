@@ -1,0 +1,30 @@
+%%writefile app.py
+import streamlit as st
+import pandas as pd
+
+st.sidebar.title("Fill out form")
+excel_file = st.sidebar.file_uploader(
+  "Upload dataset", type=["xlsx"]
+)
+
+select_box = st.sidebar.selectbox("Choose a year", ("Year 1", "Year 2"), index=1)
+check_box = st.sidebar.checkbox("Filter")
+
+st.title("Upload Data")
+st.subheader("Display scorecards and data frame")
+
+if st.sidebar.button("Generate Documents"):
+  df = pd.read_excel(excel_file, engine="openpyxl")
+  st.success("Huge Success")
+
+  with st.container(bored=True):
+    st.write("Total")
+    st.metric(
+      label="Total",
+      value=len(df)
+    )
+
+    df.to_excel("Dataset.xlsx", index=False)
+
+
+  st.dataframe(df, "content", use_container_width=True)
