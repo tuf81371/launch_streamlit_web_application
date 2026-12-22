@@ -1,0 +1,40 @@
+%%writefile app.py
+import streamlit as st
+import pandas as pd
+
+st.sidebar.title("Fill out the form")
+excel_file = st.sidebar.file_uploader(
+    "Upload dataset", type=["xlsx"]
+)
+
+start_date = st.sidebar.date_input("Start Date")
+end_date = st.sidebar.date_input("End Date")
+
+st.title("Upload Data")
+st.subheader("Display scorecards and data frame")
+
+if st.sidebar.button("Generate Documents"):
+    df = pd.read_excel(excel_file, engine="openpyxl")
+    st.success("Huge Success")
+    columns = df.columns.tolist()
+   
+    df["Opening Year"] = pd.to_datetime(df["Opening Year"].astype(str), format="%Y", errors="coerce")
+    filtered_df = df[(df["Opening Year"].dt.date >= start_date) & (df["Opening Year"].dt.date <= end_date)
+        ]
+
+    with st.container(border=True):
+        st.write("Total")
+        st.metric(
+            label="Total",
+            value=len(df)
+        )
+    with st.container(border=True):
+        st.write("Total")
+        st.metric(
+            label="Total",
+            value=len(filtered_df)
+        )
+
+       
+    st.dataframe(filtered_df, "content", use_container_width=True)
+    
