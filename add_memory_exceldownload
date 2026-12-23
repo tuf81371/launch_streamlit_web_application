@@ -1,0 +1,35 @@
+import streamlit as st
+import io
+
+
+import streamlit as st
+import pandas as pd
+import io
+
+if "df" not in st.session_state:
+    st.session_state.df = None
+
+excel_file = st.file_uploader("Upload Excel File", type=["xlsx"])
+
+if excel_file is not None:
+    st.session_state.df = pd.read_excel(excel_file)
+
+if st.session_state.df is not None:
+    df = st.session_state.df
+
+    st.dataframe(df)
+
+    output = io.BytesIO()
+
+    with pd.ExcelWriter(output, engine="openpyxl") as writer:
+        df.to_excel(writer, index=False, sheet_name="Report")
+
+    st.download_button(
+        label="Download Excel",
+        data=output.getvalue(),
+        file_name="clinical_report.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        on_click="ignore"
+    )
+
+
